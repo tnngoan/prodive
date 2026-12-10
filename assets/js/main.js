@@ -180,7 +180,7 @@
 
   if (form) {
     var fields = Array.prototype.slice.call(
-      form.querySelectorAll('input:not([type="hidden"]):not([name="_honey"]), select, textarea')
+      form.querySelectorAll('input:not([type="hidden"]):not([name="_gotcha"]):not([name="_honey"]), select, textarea')
     );
     var messages = {
       'name': 'Please enter your name.',
@@ -256,32 +256,62 @@
         return;
       }
 
-      var endpoint = action.indexOf('formsubmit.co/') !== -1
-        ? action.replace('formsubmit.co/', 'formsubmit.co/ajax/')
-        : action;
+      var endpoint = action;
+      var contactField = form.querySelector('#contact-detail');
+      var payload = new FormData(form);
+
+      if (contactField) {
+        var contactValue = contactField.value.trim();
+
+        if (contactValue.indexOf('@') !== -1) {
+          payload.set('email', contactValue);
+        }
+      }
 
       submitting = true;
       if (submitButton) submitButton.disabled = true;
       setStatus('Sending your inquiry...', 'pending');
 
+      var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timeout = controller ? window.setTimeout(function () {
+        controller.abort();
+      }, 15000) : null;
+
+      function finish() {
+        if (timeout) window.clearTimeout(timeout);
+        submitting = false;
+        if (submitButton) submitButton.disabled = false;
+      }
+
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
-        body: new FormData(form)
+        body: payload,
+        signal: controller ? controller.signal : undefined
       })
         .then(function (response) {
           return response.json().catch(function () {
             return {};
           }).then(function (data) {
             if (!response.ok) {
-              throw new Error(data.message || 'Submission failed.');
+              var detail = '';
+
+              if (data && data.errors && data.errors.length) {
+                detail = data.errors.map(function (error) {
+                  return error.message;
+                }).filter(Boolean).join(' ');
+              }
+
+              throw new Error(detail || 'Submission failed.');
             }
             return data;
           });
         })
         .then(function (data) {
-          if (String(data.success) !== 'true') {
-            throw new Error(data.message || 'Submission was not accepted.');
+          var accepted = data && (data.ok === true || String(data.success) === 'true');
+
+          if (!accepted) {
+            throw new Error('Submission was not accepted.');
           }
 
           setStatus('Thank you. Your inquiry has been sent. We will reply with availability, prerequisites and the next sensible step.', 'success');
@@ -289,12 +319,9 @@
           clearFieldState();
         })
         .catch(function () {
-          setStatus('We could not send your inquiry. Please try again, or email dive@proteamdive.com directly. If this is the first submission, check that inbox for an activation email.', 'error');
+          setStatus('We could not send your inquiry. Please try again, or email dive@proteamdive.com directly.', 'error');
         })
-        .then(function () {
-          submitting = false;
-          if (submitButton) submitButton.disabled = false;
-        });
+        .then(finish);
     });
 
     fields.forEach(function (field) {

@@ -67,8 +67,12 @@
   <main id="main">
 
     <!-- START: Hero -->
-    <section id="hero" class="hero-monograph">
-      <div class="wrap hero-monograph__grid">
+    <section id="hero" class="hero-monograph hero-monograph--full">
+      <div class="hero-monograph__media" aria-hidden="true">
+        <img class="hero-monograph__image" src="./assets/images/hero/hero-night.jpg" alt="" width="1152" height="864" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="wrap hero-monograph__inner">
         <div class="hero-monograph__copy">
           <p class="eyebrow eyebrow--spread">
             <span><span class="eyebrow__dot" aria-hidden="true"></span>Dive · Train · Explore · Protect</span>
@@ -83,7 +87,9 @@
             <a class="link-arrow" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a>
             <a class="link-quiet" href="#training">View training &amp; prices</a>
           </div>
+        </div>
 
+        <div class="hero-monograph__foot">
           <dl class="hero-monograph__facts">
             <div>
               <dt>Base</dt>
@@ -98,29 +104,20 @@
               <dd>Small groups</dd>
             </div>
           </dl>
+
+          <p class="hero-monograph__credit"><span>Plate 04</span> Night dive · torchlight over the reef</p>
         </div>
-
-        <figure class="hero-monograph__figure">
-          <div class="photo-frame photo-frame--hero" data-placeholder="Hero photograph: diver in open water, Nha Trang Bay">
-            <img class="photo" src="./assets/images/hero/hero-main.jpg" alt="A diver suspended in clear blue water off the Vietnam coast" width="1060" height="928" fetchpriority="high" decoding="async">
-          </div>
-          <figcaption class="plate-caption">
-            <span class="plate-caption__num">Plate 01</span>
-            <span>Open water, Nha Trang Bay</span>
-            <span class="plate-caption__credit">ProTeam archive</span>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="wrap">
-        <ul class="pillar-strip" aria-label="The four ProTeam branches">
-          <li><span>01</span>ProTeam Dive</li>
-          <li><span>02</span>ProTeam Training</li>
-          <li><span>03</span>ProTeam Tour</li>
-          <li><span>04</span>ProTeam Education</li>
-        </ul>
       </div>
     </section>
+
+    <div class="wrap">
+      <ul class="pillar-strip" aria-label="The four ProTeam branches">
+        <li><span>01</span>ProTeam Dive</li>
+        <li><span>02</span>ProTeam Training</li>
+        <li><span>03</span>ProTeam Tour</li>
+        <li><span>04</span>ProTeam Education</li>
+      </ul>
+    </div>
     <!-- END: Hero -->
 
     <!-- START: ProTeam Dive - Photo essay -->
@@ -142,12 +139,12 @@
 
         <div class="photo-essay__grid">
           <figure class="photo-essay__item photo-essay__item--lead">
-            <div class="photo-frame photo-frame--lead" data-placeholder="Night dive · torchlight over the reef">
-              <img class="photo" src="./assets/images/stories/story-01.jpg" alt="A diver moves across the reef with a torch during a night dive" width="1152" height="864" loading="lazy" decoding="async">
+            <div class="photo-frame photo-frame--lead" data-placeholder="Open water · Nha Trang Bay">
+              <img class="photo" src="./assets/images/hero/hero-main.jpg" alt="A diver suspended in clear blue water off the Vietnam coast" width="1060" height="928" loading="lazy" decoding="async">
             </div>
             <figcaption class="plate-caption">
               <span class="plate-caption__num">Fig. 01</span>
-              <span>Night dive · torchlight over the reef</span>
+              <span>Open water · Nha Trang Bay</span>
             </figcaption>
           </figure>
 
@@ -438,15 +435,12 @@
         <div class="contact-section__form-wrap">
           <p class="eyebrow">Inquiry</p>
 
-          <!-- Inquiries are delivered by FormSubmit to dive@proteamdive.com. -->
-          <form class="inquiry-form" id="inquiry-form" action="https://formsubmit.co/dive@proteamdive.com" method="post" novalidate>
+          <!-- Inquiries are delivered by Formspree to the recipients set on the form. -->
+          <form class="inquiry-form" id="inquiry-form" action="https://formspree.io/f/xeakenzj" method="post" novalidate>
             <input type="hidden" name="_subject" value="New ProTeam Dive inquiry">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_next" value="https://proteamdivevn.com/#contact">
             <div class="form-honeypot" aria-hidden="true">
               <label for="company-website">Leave this field empty</label>
-              <input type="text" id="company-website" name="_honey" tabindex="-1" autocomplete="off">
+              <input type="text" id="company-website" name="_gotcha" tabindex="-1" autocomplete="off">
             </div>
 
             <div class="inquiry-form__grid">
